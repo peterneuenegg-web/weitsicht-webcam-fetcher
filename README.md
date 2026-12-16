@@ -121,3 +121,7 @@ Peaks/Orte: OpenStreetMap (ODbL). Livecam-Bilder: Wetter-Alarm/Roundshot. Code: 
 ## Keepalive
 
 GitHub deaktiviert zeitgesteuerte Workflows in öffentlichen Repos nach 60 Tagen ohne Commit (`disabled_inactivity`); beim Hagel-Worker fehlten deshalb vom 31.08. bis 30.09.2026 alle Daten. [`.github/workflows/keepalive.yml`](.github/workflows/keepalive.yml) aktiviert am 1. und 15. jedes Monats alle Workflows des Repos über die API neu (`permissions: actions: write`, keine Fremd-Actions). Von Hand deaktivierte Workflows bleiben aus. Sofort auslösen: Actions → keepalive → Run workflow.
+
+## Abhängigkeiten & Workflow-Härtung
+
+Alle Workflows installieren mit `pip install -r requirements.txt` exakt die dort gepinnten Versionen (Stand 16.12.2026: `numpy` 2.5.5, `requests` 2.34.2, `Pillow` 13.0.0, ohne bekannte Lücken laut OSV). Pillow liest fremde Webcam-Bilder — Updates daher zeitnah einspielen (Versionen in `requirements.txt` erhöhen, dann Workflow manuell starten). Fremd-Actions sind auf Commit-SHA gepinnt (Kommentar nennt die Version: `actions/checkout` v4.4.0, `actions/setup-python` v5.6.0, `actions/upload-artifact` v4.6.2), Runner fix `ubuntu-24.04`, Rechte `contents: read`.
